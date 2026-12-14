@@ -16,4 +16,5 @@ assert len(data) <= 1024 * 1024, f"over byte gate: {len(data)} bytes"
 out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out, exist_ok=True)
 shutil.copyfile(src, os.path.join(out, "entry.png"))
+assert width == height, "entry picture should stay square"
 print(f"wrote entry.png ({width}x{height}, {len(data)} bytes)")
